@@ -1,22 +1,40 @@
 # vord-releases
 
-Öffentlicher **Update-Feed** für die [vord](https://github.com/lass-machen/vord)
-macOS-App (Sparkle). Enthält ausschließlich Auslieferungs-Artefakte — **keinen Code**:
+Öffentliches Artefakt-Repository für vord. Der Quellcode liegt im privaten
+Repository `lass-machen/vord`; hier liegen ausschließlich veröffentlichte Builds
+und die tokenfrei erreichbaren Update-Feeds.
 
-- `appcast.xml` — der Sparkle-Feed (EdDSA-signiert), abgefragt von der App unter
-  `https://lass-machen.github.io/vord-releases/appcast.xml`.
-- `*.dmg` — die notarisierten Release-Disk-Images.
+## macOS-Kanäle
 
-Der Quellcode der App liegt im privaten Repo `lass-machen/vord`. Dieses Repo ist
-bewusst öffentlich, damit Sparkle die Update-Dateien token-frei laden kann.
+| Kanal | Versions-Tag | Stabiler Sparkle-Feed |
+|---|---|---|
+| Beta | `vord-Beta-<version>` | [`appcast-beta.xml`](https://github.com/lass-machen/vord-releases/releases/download/appcast-beta/appcast-beta.xml) |
+| Live | `vord-<version>` | [`appcast-live.xml`](https://github.com/lass-machen/vord-releases/releases/download/appcast-live/appcast-live.xml) |
 
-## Kanäle
+Jeder Versions-Tag enthält genau das notarisierte und EdDSA-signierte DMG
+dieses Builds. Versions-Tags und ihre Artefakte sind unveränderlich; Korrekturen
+werden immer als höhere Version veröffentlicht.
 
-- **stable** — Einträge ohne `<sparkle:channel>`. Jeder Nutzer.
-- **beta** — Einträge mit `<sparkle:channel>beta</sparkle:channel>`. Nur Nutzer
-  mit aktiviertem „Beta-Updates erhalten" (Einstellungen → Updates).
+Die beiden `appcast-*`-Releases sind dagegen stabile Anker. Nur ihr jeweiliges
+XML-Asset wird von der Release-Pipeline kontrolliert mit dem neuesten Feed
+ersetzt. Deshalb bleibt GitHubs Release-Immutability für dieses Repository
+deaktiviert. Das erlaubt keine Wiederverwendung versionierter Tags.
 
-## Release-Ablauf
+## Apple-Signing
 
-Siehe `docs/RELEASE.md` im Haupt-Repo (`notarize.sh` → `generate_appcast` →
-`gh release`/Upload hierher).
+Historische Builds bleiben unverändert mit Tiamat UG (`4ZAF6LFKP9`) signiert.
+Neue Builds ab dem M&R-Cutover verwenden M&R Technologies UG
+(`JWMAN3JQW9`). Der bestehende Sparkle-EdDSA-Schlüssel bleibt erhalten, damit
+installierte Versionen den Zertifikatswechsel als vertrauenswürdiges Update
+akzeptieren.
+
+Appcasts werden erst nach Signatur-, Notarisierungs-, Gatekeeper- und
+End-to-End-Prüfung des unveröffentlichten Builds aktualisiert. Manuelle Uploads
+oder Änderungen an vorhandenen Versions-Releases sind nicht Teil des Ablaufs.
+
+## Weitere Artefakte
+
+Signierte Android-Artefakte verwenden eigene versionierte Tags in diesem
+Repository. Auch diese Tags werden nicht überschrieben. Der verbindliche
+Release-Ablauf steht in `docs/RELEASE.md` und `docs/ANDROID-DEPLOY.md` im
+privaten Haupt-Repository.
